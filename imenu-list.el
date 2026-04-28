@@ -1,4 +1,4 @@
-;;; imenu-list.el --- Show imenu entries in a separate buffer
+;;; imenu-list.el --- Show imenu entries in a separate buffer  -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2015-2021 Bar Magal & Contributors
 
@@ -436,7 +436,7 @@ Either a positive integer (number of rows/columns) or a percentage."
 
 (defcustom imenu-list-position 'right
   "Position of the imenu-list buffer.
-Either 'right, 'left, 'above or 'below.  This value is passed
+Either \='right, \='left, \='above or \='below.  This value is passed
 directly to `split-window'."
   :group 'imenu-list
   :type '(choice (const above)
@@ -541,7 +541,7 @@ imenu entries did not change since the last update."
                    (marker-buffer imenu-list--last-location)
                    (= location imenu-list--last-location))
         (setq imenu-list--last-location location)
-        (condition-case err
+        (condition-case _err
             (imenu-list-collect-entries)
           (imenu-unavailable (if imenu-list-persist-when-imenu-index-unavailable
                                  (throw 'index-failure nil)
@@ -653,17 +653,17 @@ If `imenu-list-minor-mode' is already disabled, just call `quit-window'."
   (push `(imenu-list-major-mode "\\s-*\\+ " "\\s-*\\+ " ,comment-start imenu-list-forward-sexp nil)
         hs-special-modes-alist))
 
-(defun imenu-list-forward-sexp (&optional arg)
+(defun imenu-list-forward-sexp (&optional _arg)
   "Move to next entry of same depth.
 This function is intended to be used by `hs-minor-mode'.  Don't use it
 for anything else.
-ARG is ignored."
+_ARG is ignored."
   (beginning-of-line)
   (while (= (char-after) 32)
     (forward-char))
   ;; (when (= (char-after) ?+)
   ;;   (forward-char 2))
-  (let ((spaces (- (point) (point-at-bol))))
+  (let ((spaces (- (point) (pos-bol))))
     (forward-line)
     ;; ignore-errors in case we're at the last line
     (ignore-errors (forward-char spaces))
@@ -679,7 +679,7 @@ ARG is ignored."
 
 (defvar imenu-list--timer nil)
 
-(defcustom imenu-list-idle-update-delay idle-update-delay
+(defcustom imenu-list-idle-update-delay 0.5
   "Idle time delay before automatically updating the imenu-list buffer."
   :group 'imenu-list
   :type 'number
